@@ -4,6 +4,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Trofbur",
   description: "Trofbur — Digital products and software.",
+  verification: {
+    google: "g6xhqpG8Ru1AUx9BZ7hho0xx6e_GFlNL1zsQHAoviYc",
+  },
   icons: {
     icon: [
       {
