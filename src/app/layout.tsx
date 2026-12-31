@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Trofbur",
   description: "Trofbur — Digital products and software.",
   verification: {
-    google: "g6xhqpG8Ru1AUx9BZ7hho0xx6e_GFlNL1zsQHAoviYc",
+    google: "aCwKfV90-fzhcQ4k6mEWw4u948Orx9zmIhf1FB1Ao10",
   },
   icons: {
     icon: [
