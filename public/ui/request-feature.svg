@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" stroke="currentColor">
+  <!-- Circular Bulb Head with Flat Base -->
+  <path d="M 170,276 A 120,120 0 1,1 342,276 H 170 Z" stroke-width="32" stroke-linejoin="miter" />
+
+  <!-- Middle Socket Rectangle Bar -->
+  <rect x="196" y="336" width="120" height="28" rx="4" fill="currentColor" stroke="none" />
+
+  <!-- Bottom Filled Semi-Circle Tip -->
+  <path d="M 226,392 A 30,30 0 0,0 286,392 Z" fill="currentColor" stroke="none" />
+</svg>

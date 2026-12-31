@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="butt" stroke-linejoin="round">
+  <!-- Left Legs -->
+  <line x1="64" y1="200" x2="145" y2="200" />
+  <line x1="64" y1="276" x2="145" y2="276" />
+  <line x1="64" y1="352" x2="145" y2="352" />
+
+  <!-- Right Legs -->
+  <line x1="367" y1="200" x2="448" y2="200" />
+  <line x1="367" y1="276" x2="448" y2="276" />
+  <line x1="367" y1="352" x2="448" y2="352" />
+
+  <!-- Antennas -->
+  <line x1="195" y1="149" x2="132" y2="86" />
+  <line x1="317" y1="149" x2="380" y2="86" />
+
+  <!-- Outer Leg & Antenna Caps -->
+  <circle cx="64" cy="200" r="18" fill="currentColor" stroke="none" />
+  <circle cx="64" cy="276" r="18" fill="currentColor" stroke="none" />
+  <circle cx="64" cy="352" r="18" fill="currentColor" stroke="none" />
+  <circle cx="448" cy="200" r="18" fill="currentColor" stroke="none" />
+  <circle cx="448" cy="276" r="18" fill="currentColor" stroke="none" />
+  <circle cx="448" cy="352" r="18" fill="currentColor" stroke="none" />
+  <circle cx="132" cy="86" r="18" fill="currentColor" stroke="none" />
+  <circle cx="380" cy="86" r="18" fill="currentColor" stroke="none" />
+
+  <!-- Bug Body -->
+  <ellipse cx="256" cy="276" rx="120" ry="150" />
+
+  <!-- Inner Bars -->
+  <line x1="196" y1="230" x2="316" y2="230" stroke-linecap="round" />
+  <line x1="196" y1="310" x2="316" y2="310" stroke-linecap="round" />
+</svg>

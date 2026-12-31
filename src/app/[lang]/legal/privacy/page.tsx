@@ -1,0 +1,45 @@
+import { pageAlternates } from "@/lib/seo";
+import { notFound } from "next/navigation";
+import Privacy from "@/features/legal/privacy";
+import {
+  getLocaleMessages,
+  isLocale,
+  locales,
+  Locale,
+} from "@/locales/locales";
+
+export const instant = false;
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+
+  if (!isLocale(lang)) {
+    notFound();
+  }
+
+  const messages = getLocaleMessages(lang as Locale);
+  return {
+    ...messages.metadata,
+    alternates: pageAlternates(lang, "legal/privacy"),
+    title: `${messages.home.privacyPolicy} — Trofbur`,
+  };
+}
+
+export default async function PrivacyPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const messages = getLocaleMessages(lang as Locale);
+  return <Privacy messages={messages} lang={lang} />;
+}

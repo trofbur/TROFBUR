@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Server 1 -->
+  <rect x="72" y="76" width="368" height="84" rx="20" />
+  <circle cx="132" cy="118" r="8" fill="currentColor" stroke="none" />
+  <circle cx="172" cy="118" r="8" fill="currentColor" stroke="none" />
+  <line x1="328" y1="118" x2="376" y2="118" />
+
+  <!-- Server 2 -->
+  <rect x="72" y="214" width="368" height="84" rx="20" />
+  <circle cx="132" cy="256" r="8" fill="currentColor" stroke="none" />
+  <circle cx="172" cy="256" r="8" fill="currentColor" stroke="none" />
+  <line x1="328" y1="256" x2="376" y2="256" />
+
+  <!-- Server 3 -->
+  <rect x="72" y="352" width="368" height="84" rx="20" />
+  <circle cx="132" cy="394" r="8" fill="currentColor" stroke="none" />
+  <circle cx="172" cy="394" r="8" fill="currentColor" stroke="none" />
+  <line x1="328" y1="394" x2="376" y2="394" />
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-156 0 1130 1130" role="img" aria-labelledby="title desc">
+  <title id="title">Animated Trofbur icon</title>
+  <desc id="desc">An animated three-part Trofbur mark with adjusted brand fills.</desc>
+  <style>
+    .mark-left,
+    .mark-right,
+    .mark-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .mark-left {
+      animation: enter-left 1.8s cubic-bezier(.2,.75,.25,1) both,
+                 breathe-left 3.6s 1.8s ease-in-out infinite;
+    }
+
+    .mark-right {
+      animation: enter-right 1.8s .12s cubic-bezier(.2,.75,.25,1) both,
+                 breathe-right 3.6s 1.92s ease-in-out infinite;
+    }
+
+    .mark-dot {
+      animation: enter-dot 1.1s .55s cubic-bezier(.34,1.56,.64,1) both,
+                 dot-pulse 3.6s 1.65s ease-in-out infinite;
+    }
+
+    @keyframes enter-left {
+      0% { opacity: 0; transform: translate(-42px, 26px) rotate(-8deg) scale(.92); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
+    }
+
+    @keyframes enter-right {
+      0% { opacity: 0; transform: translate(46px, 34px) rotate(8deg) scale(.92); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
+    }
+
+    @keyframes enter-dot {
+      0% { opacity: 0; transform: scale(0); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes breathe-left {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-8px) rotate(-1deg); }
+    }
+
+    @keyframes breathe-right {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(8px) rotate(1deg); }
+    }
+
+    @keyframes dot-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mark-left,
+      .mark-right,
+      .mark-dot {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+  <path class="mark-left" fill="#0364ff" d="M270 23
+    C264 24 261 30 262 40
+    C261 86 265 160 269 231
+    C267 263 257 289 241 312
+    C220 343 196 368 169 397
+    C145 424 125 445 111 458
+    C73 498 44 546 29 599
+    C12 659 14 726 34 783
+    C55 841 92 892 144 927
+    C139 908 133 885 131 864
+    C128 839 134 814 146 791
+    C160 763 180 738 204 716
+    C221 700 239 686 257 673
+    C310 636 364 600 416 563
+    C461 531 500 498 528 459
+    C552 424 565 386 565 346
+    C566 308 555 271 536 241
+    C515 208 489 181 456 157
+    C422 131 380 104 340 82
+    C314 64 291 45 270 23
+    Z"/>
+  <circle class="mark-dot" cx="693" cy="540" r="107.5" fill="#ff2410"/>
+  <path class="mark-right" fill="#16c407" d="M524 570
+    C502 586 480 602 459 615
+    C421 638 383 660 349 684
+    C308 712 270 742 241 773
+    C218 799 199 830 187 862
+    C175 896 171 930 179 963
+    C188 995 207 1022 236 1048
+    C268 1076 307 1097 349 1109
+    C383 1119 420 1118 454 1110
+    C520 1096 583 1069 637 1040
+    C678 1016 715 984 739 950
+    C757 925 767 900 771 874
+    C776 842 769 812 754 786
+    C735 755 708 729 679 703
+    C648 677 616 651 585 630
+    C562 608 543 588 524 570
+    Z"/>
+</svg>

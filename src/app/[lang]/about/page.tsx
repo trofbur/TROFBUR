@@ -1,0 +1,46 @@
+import { pageAlternates } from "@/lib/seo";
+import { notFound } from "next/navigation";
+import About from "@/features/about/about";
+import {
+  getLocaleMessages,
+  isLocale,
+  locales,
+  Locale,
+} from "@/locales/locales";
+
+export const instant = false;
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+
+  if (!isLocale(lang)) {
+    notFound();
+  }
+
+  const messages = getLocaleMessages(lang as Locale);
+  return {
+    ...messages.metadata,
+    alternates: pageAlternates(lang, "about"),
+    title: `${messages.aboutPage.heading} — Trofbur`,
+    description: messages.aboutPage.subheading,
+  };
+}
+
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const messages = getLocaleMessages(lang as Locale);
+  return <About messages={messages} lang={lang} />;
+}
