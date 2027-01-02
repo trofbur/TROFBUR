@@ -64,10 +64,10 @@ export default function Home({ messages, lang }: HomeProps) {
                     {/* Action Buttons */}
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <Link
-                        href={`/${lang}/products`}
+                        href={`/${lang}/about`}
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0364ff] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#0057e7] active:scale-95 cursor-pointer group shadow-sm"
                       >
-                        <span>{messages.home.exploreApps}</span>
+                        <span>{messages.home.learnMore}</span>
                         <Image
                           src="/ui/chevron.svg"
                           alt="Arrow"
@@ -159,96 +159,6 @@ export default function Home({ messages, lang }: HomeProps) {
             <div className="mt-10 flex flex-col items-center gap-1 text-xs text-zinc-500 sm:text-sm">
               <span className="font-semibold text-zinc-800">{messages.home.trustText}</span>
               <span>{messages.home.trustSub}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION: OUR APPS (CURRENTLY NO APPS YET, COMING SOON) - PLACED BEFORE CAPABILITIES & SERVICES */}
-        <section className="border-b border-black/5 py-16 sm:py-20 w-full bg-white">
-          <div className="mx-auto w-full px-4 sm:px-8 md:px-12 lg:px-16">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">{messages.home.ourAppsTitle}</h2>
-                <p className="mt-2 text-sm text-zinc-600">{messages.home.ourAppsSub}</p>
-              </div>
-              <Link
-                href={`/${lang}/products`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0364ff] hover:underline group cursor-pointer"
-              >
-                <span>{lang === "bn" ? "প্রডাক্টসমূহ দেখুন" : "Explore Products"}</span>
-                <Image
-                  src="/ui/chevron.svg"
-                  alt="Arrow"
-                  width={16}
-                  height={16}
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                  style={{ filter: "brightness(0) saturate(100%) invert(24%) sepia(99%) saturate(7119%) hue-rotate(214deg) brightness(101%) contrast(101%)" }}
-                />
-              </Link>
-            </div>
-            <div className="rounded-3xl border border-black/10 bg-zinc-50/50 p-8 sm:p-12 text-center shadow-xs">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0364ff]/10 text-[#0364ff] mb-6">
-                <Image
-                  src="/ui/mobile.svg"
-                  alt="Mobile Apps"
-                  width={32}
-                  height={32}
-                  className="h-8 w-8"
-                  style={{ filter: "brightness(0) saturate(100%) invert(24%) sepia(99%) saturate(7119%) hue-rotate(214deg) brightness(101%) contrast(101%)" }}
-                />
-              </div>
-              <span className="inline-block rounded-full bg-[#0364ff]/10 px-4 py-1.5 text-xs font-bold text-[#0364ff] mb-4">
-                {messages.home.comingSoonBadge}
-              </span>
-              <h3 className="text-xl font-bold text-zinc-950 sm:text-2xl">{messages.home.noAppsYetTitle}</h3>
-              <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-zinc-600 leading-relaxed">
-                {messages.home.noAppsYetDesc}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION: OUR PROJECTS (CURRENTLY NO PROJECTS YET, COMING SOON) */}
-        <section className="border-b border-black/5 py-16 sm:py-20 w-full bg-white">
-          <div className="mx-auto w-full px-4 sm:px-8 md:px-12 lg:px-16">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">{messages.home.projectsSectionTitle}</h2>
-                <p className="mt-2 text-sm text-zinc-600">{messages.home.projectsSectionSub}</p>
-              </div>
-              <Link
-                href={`/${lang}/products`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0364ff] hover:underline group cursor-pointer"
-              >
-                <span>{lang === "bn" ? "প্রডাক্টসমূহ দেখুন" : "Explore Products"}</span>
-                <Image
-                  src="/ui/chevron.svg"
-                  alt="Arrow"
-                  width={16}
-                  height={16}
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                  style={{ filter: "brightness(0) saturate(100%) invert(24%) sepia(99%) saturate(7119%) hue-rotate(214deg) brightness(101%) contrast(101%)" }}
-                />
-              </Link>
-            </div>
-            <div className="rounded-3xl border border-black/10 bg-zinc-50/50 p-8 sm:p-12 text-center shadow-xs">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0364ff]/10 text-[#0364ff] mb-6">
-                <Image
-                  src="/ui/projects.svg"
-                  alt="Projects"
-                  width={32}
-                  height={32}
-                  className="h-8 w-8"
-                  style={{ filter: "brightness(0) saturate(100%) invert(24%) sepia(99%) saturate(7119%) hue-rotate(214deg) brightness(101%) contrast(101%)" }}
-                />
-              </div>
-              <span className="inline-block rounded-full bg-[#0364ff]/10 px-4 py-1.5 text-xs font-bold text-[#0364ff] mb-4">
-                {messages.home.comingSoonBadge}
-              </span>
-              <h3 className="text-xl font-bold text-zinc-950 sm:text-2xl">{messages.home.noProjectsYetTitle}</h3>
-              <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-zinc-600 leading-relaxed">
-                {messages.home.noProjectsYetDesc}
-              </p>
             </div>
           </div>
         </section>

@@ -1,0 +1,1661 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trofbur Flow — Something Else</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script><style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-50: oklch(97.1% 0.013 17.38);
+    --color-red-600: oklch(57.7% 0.245 27.325);
+    --color-emerald-50: oklch(97.9% 0.021 166.113);
+    --color-emerald-600: oklch(59.6% 0.145 163.225);
+    --color-blue-50: oklch(97% 0.014 254.604);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
+    --color-blue-600: oklch(54.6% 0.245 262.881);
+    --color-blue-900: oklch(37.9% 0.146 265.522);
+    --color-blue-950: oklch(28.2% 0.091 267.935);
+    --color-zinc-50: oklch(98.5% 0 none);
+    --color-zinc-100: oklch(96.7% 0.001 286.375);
+    --color-zinc-200: oklch(92% 0.004 286.32);
+    --color-zinc-300: oklch(87.1% 0.006 286.286);
+    --color-zinc-400: oklch(70.5% 0.015 286.067);
+    --color-zinc-500: oklch(55.2% 0.016 285.938);
+    --color-zinc-600: oklch(44.2% 0.017 285.786);
+    --color-zinc-700: oklch(37% 0.013 285.805);
+    --color-zinc-950: oklch(14.1% 0.005 285.823);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-lg: 32rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --tracking-wider: 0.05em;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --blur-xs: 4px;
+    --blur-md: 12px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .top-6 {
+    top: calc(var(--spacing) * 6);
+  }
+  .right-6 {
+    right: calc(var(--spacing) * 6);
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .m-4 {
+    margin: calc(var(--spacing) * 4);
+  }
+  .mx-1 {
+    margin-inline: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .size-6 {
+    width: calc(var(--spacing) * 6);
+    height: calc(var(--spacing) * 6);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
+  .h-screen {
+    height: 100vh;
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+  .w-7 {
+    width: calc(var(--spacing) * 7);
+  }
+  .w-48 {
+    width: calc(var(--spacing) * 48);
+  }
+  .w-72 {
+    width: calc(var(--spacing) * 72);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .w-px {
+    width: 1px;
+  }
+  .w-screen {
+    width: 100vw;
+  }
+  .max-w-lg {
+    max-width: var(--container-lg);
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .cursor-grab {
+    cursor: grab;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-6 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-r {
+    border-right-style: var(--tw-border-style);
+    border-right-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .border-blue-500\/15 {
+    border-color: color-mix(in srgb, oklch(62.3% 0.214 259.815) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-500) 15%, transparent);
+    }
+  }
+  .border-zinc-100 {
+    border-color: var(--color-zinc-100);
+  }
+  .border-zinc-200 {
+    border-color: var(--color-zinc-200);
+  }
+  .border-zinc-300 {
+    border-color: var(--color-zinc-300);
+  }
+  .bg-\[\#0364ff\] {
+    background-color: #0364ff;
+  }
+  .bg-black\/40 {
+    background-color: color-mix(in srgb, #000 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
+  .bg-blue-50 {
+    background-color: var(--color-blue-50);
+  }
+  .bg-blue-50\/50 {
+    background-color: color-mix(in srgb, oklch(97% 0.014 254.604) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-blue-50) 50%, transparent);
+    }
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/90 {
+    background-color: color-mix(in srgb, #fff 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 90%, transparent);
+    }
+  }
+  .bg-zinc-50 {
+    background-color: var(--color-zinc-50);
+  }
+  .bg-zinc-200 {
+    background-color: var(--color-zinc-200);
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+  .pb-4 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+  .pl-4 {
+    padding-left: calc(var(--spacing) * 4);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .text-\[\#0364ff\] {
+    color: #0364ff;
+  }
+  .text-blue-600 {
+    color: var(--color-blue-600);
+  }
+  .text-blue-900\/80 {
+    color: color-mix(in srgb, oklch(37.9% 0.146 265.522) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-blue-900) 80%, transparent);
+    }
+  }
+  .text-blue-950 {
+    color: var(--color-blue-950);
+  }
+  .text-emerald-600 {
+    color: var(--color-emerald-600);
+  }
+  .text-red-600 {
+    color: var(--color-red-600);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .text-zinc-400 {
+    color: var(--color-zinc-400);
+  }
+  .text-zinc-500 {
+    color: var(--color-zinc-500);
+  }
+  .text-zinc-600 {
+    color: var(--color-zinc-600);
+  }
+  .text-zinc-700 {
+    color: var(--color-zinc-700);
+  }
+  .text-zinc-950 {
+    color: var(--color-zinc-950);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .italic {
+    font-style: italic;
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-2xs {
+    --tw-shadow: 0 1px var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xs {
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .backdrop-blur-xs {
+    --tw-backdrop-blur: blur(var(--blur-xs));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  @media (hover: hover) {
+    :is(:where(.group):hover .group-hover\:text-\[\#0364ff\]) {
+      color: #0364ff;
+    }
+    .hover\:border-\[\#0364ff\]:hover {
+      border-color: #0364ff;
+    }
+    .hover\:bg-\[\#0057e7\]:hover {
+      background-color: #0057e7;
+    }
+    .hover\:bg-blue-50:hover {
+      background-color: var(--color-blue-50);
+    }
+    .hover\:bg-blue-50\/20:hover {
+      background-color: color-mix(in srgb, oklch(97% 0.014 254.604) 20%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-blue-50\/20:hover {
+        background-color: color-mix(in oklab, var(--color-blue-50) 20%, transparent);
+      }
+    }
+    .hover\:bg-emerald-50:hover {
+      background-color: var(--color-emerald-50);
+    }
+    .hover\:bg-red-50:hover {
+      background-color: var(--color-red-50);
+    }
+    .hover\:bg-zinc-50:hover {
+      background-color: var(--color-zinc-50);
+    }
+    .hover\:bg-zinc-100:hover {
+      background-color: var(--color-zinc-100);
+    }
+    .hover\:text-\[\#0364ff\]:hover {
+      color: #0364ff;
+    }
+    .hover\:text-red-600:hover {
+      color: var(--color-red-600);
+    }
+    .hover\:text-zinc-700:hover {
+      color: var(--color-zinc-700);
+    }
+    .hover\:underline:hover {
+      text-decoration-line: underline;
+    }
+  }
+  .focus\:border-\[\#0364ff\]:focus {
+    border-color: #0364ff;
+  }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .active\:cursor-grabbing:active {
+    cursor: grabbing;
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+    }
+  }
+}
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; user-select: none; overflow: hidden; }
+    .canvas-bg {
+      background-color: #000000;
+      background-image: radial-gradient(#334155 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+    }
+    .node-card {
+      position: absolute;
+      min-width: 240px;
+      min-height: 110px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      cursor: move;
+      z-index: 10;
+    }
+    .node-card.selected {
+      border-color: #0364ff;
+      box-shadow: 0 0 0 2px rgba(3, 100, 255, 0.25), 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    }
+    .port {
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border: 2.5px solid #0364ff;
+      border-radius: 50%;
+      position: absolute;
+      cursor: crosshair;
+      z-index: 20;
+      transition: transform 0.15s, background-color 0.15s;
+    }
+    .port:hover {
+      transform: scale(1.4);
+      background: #0364ff;
+    }
+    #canvasContent {
+      transform-origin: 0 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100000px;
+      height: 100000px;
+      pointer-events: none;
+    }
+    #canvasContent > * {
+      pointer-events: auto;
+    }
+    #connectionsSvg {
+      position: absolute;
+      left: -50000px;
+      top: -50000px;
+      width: 100000px;
+      height: 100000px;
+      overflow: visible;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex bg-black text-zinc-100">
+
+  <!-- Sidebar / Toolbox -->
+  <aside class="w-72 bg-white border-r border-zinc-200 flex flex-col z-30 shadow-xs shrink-0">
+    <div class="p-6 border-b border-zinc-100 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-extrabold text-lg text-zinc-950">
+        <div class="w-7 h-7 rounded-lg bg-[#0364ff] flex items-center justify-center text-white font-bold text-sm">T</div>
+        <span>Node Drawer</span>
+      </div>
+    </div>
+
+    <div class="p-6 flex-1 space-y-6 overflow-y-auto">
+      <div>
+        <h3 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-3">Toolbox</h3>
+        <p class="text-xs text-zinc-600 mb-4">Drag the empty card onto the canvas to create a custom node.</p>
+
+        <!-- Draggable Source Card -->
+        <div draggable="true" ondragstart="handleDragStart(event)" class="p-5 rounded-xl border-2 border-dashed border-zinc-300 bg-zinc-50 hover:border-[#0364ff] hover:bg-blue-50/20 transition-all cursor-grab active:cursor-grabbing flex flex-col items-center justify-center text-center gap-2.5 group shadow-2xs">
+          <svg class="w-6 h-6 text-zinc-400 group-hover:text-[#0364ff] transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+          </svg>
+          <span class="text-xs font-semibold text-zinc-700">Empty Node Card</span>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-500/15 space-y-2">
+        <h4 class="text-xs font-bold text-blue-950 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#0364ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          Reliable Drop Positioning
+        </h4>
+        <ul class="text-[11px] text-blue-900/80 space-y-1 list-disc pl-4">
+          <li><strong>Accurate Drop:</strong> Cards drop precisely under the cursor.</li>
+          <li><strong>Zero Clipping:</strong> Lines render across all quadrants.</li>
+          <li><strong>Delete Line:</strong> Right-click on connection line.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-zinc-100 text-center text-xs text-zinc-400">
+      Trofbur Flow Engine © 2025
+    </div>
+  </aside>
+
+  <!-- Canvas Area -->
+  <main id="canvas" class="flex-1 relative canvas-bg overflow-hidden cursor-grab active:cursor-grabbing" onmousedown="startCanvasPan(event)" onwheel="handleWheelZoom(event)" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" onclick="handleCanvasClick(event)" oncontextmenu="handleCanvasContextMenu(event)">
+    <!-- Scalable / Pannable Workspace Container -->
+    <div id="canvasContent" style="transform: translate(-481.256px, 281.106px) scale(0.532004);">
+      <svg id="connectionsSvg"></svg>
+    </div>
+
+    <!-- Top Canvas Toolbar -->
+    <div class="absolute top-6 right-6 z-30 flex items-center gap-2 bg-white/90 backdrop-blur-md p-1.5 rounded-xl border border-zinc-200 shadow-sm">
+      <button onclick="zoomIn()" class="p-2 rounded-lg text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer" title="Zoom In">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path></svg>
+      </button>
+      <button onclick="zoomOut()" class="p-2 rounded-lg text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer" title="Zoom Out">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15"></path></svg>
+      </button>
+      <button onclick="resetZoom()" id="zoomLabel" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer" title="Reset Zoom">53%</button>
+      <div class="h-4 w-px bg-zinc-200 mx-1"></div>
+      <button onclick="exportHTML()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-600 hover:bg-blue-50 transition-colors flex items-center gap-1.5 cursor-pointer">
+        Export HTML
+      </button>
+      <button onclick="exportSVG()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-600 hover:bg-emerald-50 transition-colors flex items-center gap-1.5 cursor-pointer">
+        Export SVG
+      </button>
+      <button onclick="clearCanvas()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors flex items-center gap-1.5 cursor-pointer">
+        Clear
+      </button>
+    </div>
+  </main>
+
+  <!-- Node Context Menu -->
+  <div id="nodeContextMenu" class="fixed bg-white rounded-xl border border-zinc-200 shadow-xl py-1.5 w-48 z-50 text-xs font-semibold text-zinc-700 hidden" style="left: 1297px; top: 357px;">
+    <button onclick="contextMenuConfigure()" class="w-full text-left px-4 py-2 hover:bg-blue-50 hover:text-[#0364ff] flex items-center gap-2.5 cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+      Configure Node
+    </button>
+    <button onclick="contextMenuDeleteNode()" class="w-full text-left px-4 py-2 hover:bg-red-50 hover:text-red-600 flex items-center gap-2.5 cursor-pointer border-t border-zinc-100">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+      Delete Node
+    </button>
+  </div>
+
+  <!-- Connection Context Menu -->
+  <div id="connContextMenu" class="fixed bg-white rounded-xl border border-zinc-200 shadow-xl py-1.5 w-48 z-50 text-xs font-semibold text-zinc-700 hidden" style="left: 1299px; top: 417px;">
+    <button onclick="contextMenuDeleteConnection()" class="w-full text-left px-4 py-2 hover:bg-red-50 hover:text-red-600 flex items-center gap-2.5 cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+      Delete Connection
+    </button>
+  </div>
+
+  <!-- Configuration Modal -->
+  <div id="configModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 flex items-center justify-center hidden">
+    <div class="bg-white rounded-2xl border border-zinc-200 shadow-2xl max-w-lg w-full p-6 space-y-6 m-4 animate-in fade-in zoom-in duration-200">
+      <div class="flex items-center justify-between border-b border-zinc-100 pb-4">
+        <div class="flex items-center gap-2">
+          <div class="p-2 rounded-xl bg-blue-50 text-[#0364ff]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+            </svg>
+          </div>
+          <h3 class="font-extrabold text-lg text-zinc-950">Configure Node Card</h3>
+        </div>
+        <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-700 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-2">Node Name</label>
+          <input type="text" id="modalNodeName" placeholder="e.g. User Authentication Service" class="w-full rounded-xl border border-zinc-300 px-4 py-3 text-sm focus:outline-none focus:border-[#0364ff]">
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-semibold text-zinc-700 uppercase tracking-wider">Custom SVG Icon Code (`&lt;svg&gt;...&lt;/svg&gt;`)</label>
+            <a href="https://heroicons.com" target="_blank" class="text-[11px] text-[#0364ff] hover:underline flex items-center gap-1">Get SVG from Heroicons ↗</a>
+          </div>
+          <textarea id="modalSvgCode" rows="3" placeholder="&lt;svg class='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'&gt;...&lt;/svg&gt;" class="w-full rounded-xl border border-zinc-300 p-3 text-xs font-mono focus:outline-none focus:border-[#0364ff]" style="height: 258px;"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-2">Description / Details</label>
+          <textarea id="modalNodeDesc" rows="2" placeholder="Enter node description..." class="w-full rounded-xl border border-zinc-300 p-3 text-sm focus:outline-none focus:border-[#0364ff]" style="height: 52px;"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-2">Input Ports</label>
+            <input type="number" id="modalInputs" min="0" max="5" value="1" class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:border-[#0364ff]">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-2">Output Ports</label>
+            <input type="number" id="modalOutputs" min="0" max="5" value="1" class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-sm focus:outline-none focus:border-[#0364ff]">
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100">
+        <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-zinc-200 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 cursor-pointer">Cancel</button>
+        <button onclick="saveNodeConfig()" class="px-6 py-2.5 rounded-xl bg-[#0364ff] text-white text-sm font-semibold hover:bg-[#0057e7] shadow-xs cursor-pointer">Save Node</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultSvg = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>';
+    const SVG_OFFSET = 50000;
+    const STORAGE_KEY = 'trofbur_flow_state_something_else';
+
+    function saveState() {
+      const state = { nodes, connections };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed.nodes && parsed.connections) {
+            nodes = parsed.nodes;
+            connections = parsed.connections;
+            return true;
+          }
+        } catch (e) {
+          console.error("Failed to load state", e);
+        }
+      }
+      return false;
+    }
+
+    let nodes = [];
+    let connections = [];
+    const initialNodes = [{"id": "form", "x": 0, "y": 0, "name": "Form", "desc": "রিকুয়েস্ট ফর্ম।", "svgCode": "", "inputs": 0, "outputs": 1}, {"id": "something", "x": 340, "y": 0, "name": "Something Else", "desc": "উপরের কোনো ক্যাটাগরির মধ্যে পড়ে না এমন বিষয়ে Trofbur-এর সঙ্গে যোগাযোগ করতে চান?", "svgCode": "", "inputs": 1, "outputs": 5}, {"id": "name", "x": 700, "y": -400, "name": "Name", "desc": "আপনার নাম লিখুন।", "svgCode": "", "inputs": 1, "outputs": 0}, {"id": "contact", "x": 700, "y": -200, "name": "Contact Method", "desc": "কোন মাধ্যমে যোগাযোগ করতে চান তা নির্বাচন করুন।", "svgCode": "", "inputs": 1, "outputs": 1}, {"id": "subject", "x": 700, "y": 0, "name": "Subject", "desc": "আপনার যোগাযোগের বিষয়টি সংক্ষেপে লিখুন। (ঐচ্ছিক)", "svgCode": "", "inputs": 1, "outputs": 0}, {"id": "message", "x": 700, "y": 200, "name": "Message", "desc": "আপনার বিষয়টি বিস্তারিতভাবে জানান, যাতে আমরা সঠিকভাবে বুঝতে ও উত্তর দিতে পারি।", "svgCode": "", "inputs": 1, "outputs": 0}, {"id": "attachments", "x": 700, "y": 400, "name": "Attachments", "desc": "প্রয়োজনে Screenshot, Image বা Document যুক্ত করুন। সর্বোচ্চ ১০টি ফাইল, প্রতিটি ৩ MB। (ঐচ্ছিক)", "svgCode": "", "inputs": 1, "outputs": 0}, {"id": "telegram", "x": 1060, "y": -300, "name": "Telegram", "desc": "এখানে Telegram Username বা ID দিতে হবে।", "svgCode": "", "inputs": 1, "outputs": 0}, {"id": "email", "x": 1060, "y": -120, "name": "Email", "desc": "এখানে আপনার Email Address দিতে হবে।", "svgCode": "", "inputs": 1, "outputs": 0}];
+    const initialConnections = [{"from": "form", "fromPort": 0, "to": "something", "toPort": 0}, {"from": "something", "fromPort": 0, "to": "name", "toPort": 0}, {"from": "something", "fromPort": 0, "to": "contact", "toPort": 0}, {"from": "something", "fromPort": 0, "to": "subject", "toPort": 0}, {"from": "something", "fromPort": 0, "to": "message", "toPort": 0}, {"from": "something", "fromPort": 0, "to": "attachments", "toPort": 0}, {"from": "contact", "fromPort": 0, "to": "telegram", "toPort": 0}, {"from": "contact", "fromPort": 0, "to": "email", "toPort": 0}];
+
+    let activeNodeId = null;
+    let contextMenuNodeId = null;
+    let contextMenuConn = null;
+    let connectingPort = null;
+    let draggingNodeId = null;
+    let dragOffset = { x: 0, y: 0 };
+
+    let zoom = 1;
+    let panX = window.innerWidth / 2;
+    let panY = window.innerHeight / 2;
+    let isPanning = false;
+    let panStart = { x: 0, y: 0 };
+    let lastDragX = 0;
+    let lastDragY = 0;
+
+    window.onload = () => {
+      const loaded = loadState();
+      if (!loaded) {
+        nodes = initialNodes.map(n => ({...n, svgCode: n.svgCode || defaultSvg}));
+        connections = initialConnections.map(c => ({...c}));
+      } else {
+        nodes = nodes.map(n => ({...n, svgCode: n.svgCode || defaultSvg}));
+      }
+      zoom = 0.38;
+      panX = Math.max(280, window.innerWidth * 0.20);
+      panY = Math.max(300, window.innerHeight * 0.50);
+      renderNodes();
+      renderConnections();
+      updateTransform();
+    };
+
+    function updateTransform() {
+      const content = document.getElementById('canvasContent');
+      content.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+      document.getElementById('zoomLabel').innerText = Math.round(zoom * 100) + '%';
+    }
+
+    function handleWheelZoom(e) {
+      e.preventDefault();
+      const zoomFactor = 1.15;
+      const oldZoom = zoom;
+
+      if (e.deltaY < 0) {
+        zoom = Math.min(3.0, zoom * zoomFactor);
+      } else {
+        zoom = Math.max(0.2, zoom / zoomFactor);
+      }
+
+      const canvas = document.getElementById('canvas');
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      panX = mouseX - (mouseX - panX) * (zoom / oldZoom);
+      panY = mouseY - (mouseY - panY) * (zoom / oldZoom);
+
+      updateTransform();
+    }
+
+    function zoomIn() {
+      zoom = Math.min(3.0, zoom * 1.2);
+      updateTransform();
+    }
+
+    function zoomOut() {
+      zoom = Math.max(0.2, zoom / 1.2);
+      updateTransform();
+    }
+
+    function resetZoom() {
+      zoom = 1;
+      panX = window.innerWidth / 2;
+      panY = window.innerHeight / 2;
+      updateTransform();
+    }
+
+    function startCanvasPan(e) {
+      if (e.target.id === 'canvas' || e.target.id === 'connectionsSvg' || e.target.classList.contains('canvas-bg')) {
+        isPanning = true;
+        panStart.x = e.clientX - panX;
+        panStart.y = e.clientY - panY;
+        document.onmousemove = onCanvasPan;
+        document.onmouseup = stopCanvasPan;
+      }
+    }
+
+    function onCanvasPan(e) {
+      if (!isPanning) return;
+      panX = e.clientX - panStart.x;
+      panY = e.clientY - panStart.y;
+      updateTransform();
+    }
+
+    function stopCanvasPan() {
+      isPanning = false;
+      document.onmousemove = null;
+      document.onmouseup = null;
+    }
+
+    function handleDragStart(e) {
+      e.dataTransfer.setData("text/plain", "empty-node");
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      lastDragX = e.clientX;
+      lastDragY = e.clientY;
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      const canvas = document.getElementById('canvas');
+      const rect = canvas.getBoundingClientRect();
+      const clientX = (lastDragX && lastDragX > 0) ? lastDragX : (e.clientX > 0 ? e.clientX : rect.left + rect.width / 2);
+      const clientY = (lastDragY && lastDragY > 0) ? lastDragY : (e.clientY > 0 ? e.clientY : rect.top + rect.height / 2);
+
+      const x = (clientX - rect.left - panX) / zoom - 120;
+      const y = (clientY - rect.top - panY) / zoom - 55;
+
+      createNode(x, y);
+    }
+
+    function createNode(x, y, data = {}) {
+      const id = 'node_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+      const newNode = {
+        id,
+        x,
+        y,
+        name: data.name || "",
+        desc: data.desc || "",
+        svgCode: data.svgCode || defaultSvg,
+        inputs: data.inputs !== undefined ? data.inputs : 1,
+        outputs: data.outputs !== undefined ? data.outputs : 1
+      };
+      nodes.push(newNode);
+      renderNodes();
+
+      openConfigModal(id);
+    }
+
+    function renderNodes() {
+      const content = document.getElementById('canvasContent');
+      document.querySelectorAll('.node-card').forEach(el => el.remove());
+
+      nodes.forEach(node => {
+        const card = document.createElement('div');
+        card.id = node.id;
+        card.dataset.nodeId = node.id;
+        card.className = `node-card ${activeNodeId === node.id ? 'selected' : ''}`;
+        card.style.left = node.x + 'px';
+        card.style.top = node.y + 'px';
+
+        card.onmousedown = (e) => startNodeDrag(e, node.id);
+        card.ondblclick = (e) => { e.stopPropagation(); openConfigModal(node.id); };
+        card.oncontextmenu = (e) => { e.preventDefault(); e.stopPropagation(); openNodeContextMenu(e, node.id); };
+
+        let svgMarkup = node.svgCode && node.svgCode.trim() !== "" ? node.svgCode : defaultSvg;
+        if (!svgMarkup.includes('class=')) {
+          svgMarkup = svgMarkup.replace('<svg', '<svg class="w-5 h-5"');
+        }
+
+        let html = `
+          <div class="p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="p-1.5 rounded-lg bg-blue-50 text-[#0364ff] flex items-center justify-center">
+                  ${svgMarkup}
+                </div>
+                <span class="font-extrabold text-sm ${node.name ? 'text-zinc-950' : 'text-zinc-400 italic'}">${node.name || 'Blank Node'}</span>
+              </div>
+              <button onclick="event.stopPropagation(); deleteNode('${node.id}')" class="text-zinc-400 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition-colors cursor-pointer" title="Delete Node">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+              </button>
+            </div>
+            <p class="text-xs ${node.desc ? 'text-zinc-600' : 'text-zinc-400 italic'} line-clamp-2">${node.desc || 'Right-click to configure'}</p>
+          </div>
+        `;
+
+        for (let i = 0; i < node.inputs; i++) {
+          const topPercent = ((i + 1) / (node.inputs + 1)) * 100;
+          html += `<div class="port input-port" data-node="${node.id}" data-type="in" data-index="${i}" style="left: -8px; top: ${topPercent}%; transform: translateY(-50%);" title="Input Port ${i+1}" onmousedown="event.stopPropagation(); startConnect(event, '${node.id}', 'in', ${i})"></div>`;
+        }
+
+        for (let i = 0; i < node.outputs; i++) {
+          const topPercent = ((i + 1) / (node.outputs + 1)) * 100;
+          html += `<div class="port output-port" data-node="${node.id}" data-type="out" data-index="${i}" style="right: -8px; top: ${topPercent}%; transform: translateY(-50%);" title="Output Port ${i+1}" onmousedown="event.stopPropagation(); startConnect(event, '${node.id}', 'out', ${i})"></div>`;
+        }
+
+        card.innerHTML = html;
+        content.appendChild(card);
+      });
+
+      renderConnections();
+    }
+
+    function startNodeDrag(e, id) {
+      if (e.target.classList.contains('port') || e.target.closest('button')) return;
+      closeAllContextMenus();
+      activeNodeId = id;
+      draggingNodeId = id;
+      const node = nodes.find(n => n.id === id);
+
+      dragOffset.x = (e.clientX - panX) / zoom - node.x;
+      dragOffset.y = (e.clientY - panY) / zoom - node.y;
+
+      document.onmousemove = onNodeDrag;
+      document.onmouseup = stopNodeDrag;
+      renderNodes();
+    }
+
+    function onNodeDrag(e) {
+      if (!draggingNodeId) return;
+      const node = nodes.find(n => n.id === draggingNodeId);
+
+      if (node) {
+        node.x = (e.clientX - panX) / zoom - dragOffset.x;
+        node.y = (e.clientY - panY) / zoom - dragOffset.y;
+        const card = document.getElementById(node.id);
+        if (card) {
+          card.style.left = node.x + 'px';
+          card.style.top = node.y + 'px';
+        }
+        renderConnections();
+      }
+    }
+
+    function stopNodeDrag() {
+      draggingNodeId = null;
+      document.onmousemove = null;
+      document.onmouseup = null;
+    }
+
+    function startConnect(e, nodeId, type, index) {
+      connectingPort = { nodeId, type, index };
+      document.onmousemove = onConnecting;
+      document.onmouseup = stopConnecting;
+    }
+
+    function onConnecting(e) {
+      renderConnections(e);
+    }
+
+    function stopConnecting(e) {
+      if (!connectingPort) return;
+
+      const ports = document.querySelectorAll('.port');
+      let closestPort = null;
+      let minDistance = 40;
+
+      ports.forEach(portEl => {
+        const targetType = portEl.dataset.type;
+        const targetNodeId = portEl.dataset.node;
+
+        if (connectingPort.type === 'out' && targetType === 'in' && connectingPort.nodeId !== targetNodeId) {
+          const rect = portEl.getBoundingClientRect();
+          const portCenterX = rect.left + rect.width / 2;
+          const portCenterY = rect.top + rect.height / 2;
+
+          const dist = Math.hypot(e.clientX - portCenterX, e.clientY - portCenterY);
+          if (dist < minDistance) {
+            minDistance = dist;
+            closestPort = portEl;
+          }
+        }
+      });
+
+      if (closestPort) {
+        const targetNodeId = closestPort.dataset.node;
+        const targetPortIndex = parseInt(closestPort.dataset.index);
+
+        const fromNode = connectingPort.nodeId;
+        const fromPort = connectingPort.index;
+        const toNode = targetNodeId;
+        const toPort = targetPortIndex;
+
+        const exists = connections.some(c => c.from === fromNode && c.fromPort === fromPort && c.to === toNode && c.toPort === toPort);
+        if (!exists) {
+          connections.push({ from: fromNode, fromPort, to: toNode, toPort });
+        }
+      }
+
+      connectingPort = null;
+      document.onmousemove = null;
+      document.onmouseup = null;
+      renderConnections();
+    }
+
+    function renderConnections(mousePos = null) {
+      const svg = document.getElementById('connectionsSvg');
+      let svgHtml = '';
+
+      connections.forEach(conn => {
+        const fromNode = nodes.find(n => n.id === conn.from);
+        const toNode = nodes.find(n => n.id === conn.to);
+        if (fromNode && toNode) {
+          const fromCard = document.getElementById(fromNode.id);
+          const toCard = document.getElementById(toNode.id);
+          const fromWidth = fromCard ? fromCard.offsetWidth : 240;
+          const fromHeight = fromCard ? fromCard.offsetHeight : 110;
+          const toHeight = toCard ? toCard.offsetHeight : 110;
+
+          const outIdx = conn.fromPort !== undefined ? conn.fromPort : 0;
+          const inIdx = conn.toPort !== undefined ? conn.toPort : 0;
+
+          const outPct = ((outIdx + 1) / (fromNode.outputs + 1)) * 100;
+          const inPct = ((inIdx + 1) / (toNode.inputs + 1)) * 100;
+
+          const x1 = fromNode.x + fromWidth + 1 + SVG_OFFSET;
+          const y1 = fromNode.y + (fromHeight * outPct / 100) + SVG_OFFSET;
+          const x2 = toNode.x - 1 + SVG_OFFSET;
+          const y2 = toNode.y + (toHeight * inPct / 100) + SVG_OFFSET;
+
+          const dx = Math.abs(x2 - x1) * 0.5;
+          const pathD = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+          svgHtml += `<path d="${pathD}" fill="none" stroke="transparent" stroke-width="16" class="cursor-pointer" pointer-events="stroke" oncontextmenu="handleConnectionContextMenu(event, '${conn.from}', '${conn.fromPort}', '${conn.to}', '${conn.toPort}')" />`;
+          svgHtml += `<path d="${pathD}" fill="none" stroke="#0364ff" stroke-width="2.5" stroke-linecap="round" pointer-events="none" />`;
+        }
+      });
+
+      if (connectingPort && mousePos) {
+        const fromNode = nodes.find(n => n.id === connectingPort.nodeId);
+        if (fromNode) {
+          const fromCard = document.getElementById(fromNode.id);
+          const fromWidth = fromCard ? fromCard.offsetWidth : 240;
+          const fromHeight = fromCard ? fromCard.offsetHeight : 110;
+
+          const outIdx = connectingPort.index;
+          const outPct = ((outIdx + 1) / (fromNode.outputs + 1)) * 100;
+
+          const x1 = fromNode.x + fromWidth + 1 + SVG_OFFSET;
+          const y1 = fromNode.y + (fromHeight * outPct / 100) + SVG_OFFSET;
+
+          const svgRect = svg.getBoundingClientRect();
+          const x2 = (mousePos.clientX - svgRect.left) / zoom + SVG_OFFSET;
+          const y2 = (mousePos.clientY - svgRect.top) / zoom + SVG_OFFSET;
+
+          const dx = Math.abs(x2 - x1) * 0.5;
+          const pathD = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+          svgHtml += `<path d="${pathD}" fill="none" stroke="#0364ff" stroke-width="2.5" stroke-dasharray="4" stroke-linecap="round" pointer-events="none" />`;
+        }
+      }
+
+      svg.innerHTML = svgHtml;
+    }
+
+    function openConfigModal(id) {
+      activeNodeId = id;
+      closeAllContextMenus();
+      const node = nodes.find(n => n.id === id);
+      if (!node) return;
+
+      document.getElementById('modalNodeName').value = node.name;
+      document.getElementById('modalNodeDesc').value = node.desc;
+      document.getElementById('modalSvgCode').value = node.svgCode || defaultSvg;
+      document.getElementById('modalInputs').value = node.inputs;
+      document.getElementById('modalOutputs').value = node.outputs;
+
+      document.getElementById('configModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('configModal').classList.add('hidden');
+    }
+
+    function saveNodeConfig() {
+      const node = nodes.find(n => n.id === activeNodeId);
+      if (node) {
+        node.name = document.getElementById('modalNodeName').value;
+        node.desc = document.getElementById('modalNodeDesc').value;
+        node.svgCode = document.getElementById('modalSvgCode').value;
+        node.inputs = parseInt(document.getElementById('modalInputs').value) || 0;
+        node.outputs = parseInt(document.getElementById('modalOutputs').value) || 0;
+      }
+      closeModal();
+      renderNodes();
+    }
+
+    function deleteNode(id) {
+      nodes = nodes.filter(n => n.id !== id);
+      connections = connections.filter(c => c.from !== id && c.to !== id);
+      if (activeNodeId === id) activeNodeId = null;
+      closeAllContextMenus();
+      renderNodes();
+    }
+
+    function clearCanvas() {
+      nodes = [];
+      connections = [];
+      activeNodeId = null;
+      closeAllContextMenus();
+      renderNodes();
+    }
+
+    function handleCanvasClick(e) {
+      closeAllContextMenus();
+      if (e.target.id === 'canvas' || e.target.id === 'connectionsSvg' || e.target.classList.contains('canvas-bg')) {
+        activeNodeId = null;
+        renderNodes();
+      }
+    }
+
+    function handleCanvasContextMenu(e) {
+      e.preventDefault();
+    }
+
+    function openNodeContextMenu(e, nodeId) {
+      closeAllContextMenus();
+      contextMenuNodeId = nodeId;
+      activeNodeId = nodeId;
+      renderNodes();
+
+      const menu = document.getElementById('nodeContextMenu');
+      menu.style.left = e.clientX + 'px';
+      menu.style.top = e.clientY + 'px';
+      menu.classList.remove('hidden');
+    }
+
+    function handleConnectionContextMenu(e, from, fromPort, to, toPort) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeAllContextMenus();
+
+      contextMenuConn = { from, fromPort: parseInt(fromPort), to, toPort: parseInt(toPort) };
+
+      const menu = document.getElementById('connContextMenu');
+      menu.style.left = e.clientX + 'px';
+      menu.style.top = e.clientY + 'px';
+      menu.classList.remove('hidden');
+    }
+
+    function closeAllContextMenus() {
+      document.getElementById('nodeContextMenu').classList.add('hidden');
+      document.getElementById('connContextMenu').classList.add('hidden');
+      contextMenuNodeId = null;
+      contextMenuConn = null;
+    }
+
+    function contextMenuConfigure() {
+      if (contextMenuNodeId) {
+        openConfigModal(contextMenuNodeId);
+      }
+      closeAllContextMenus();
+    }
+
+    function contextMenuDeleteNode() {
+      if (contextMenuNodeId) {
+        deleteNode(contextMenuNodeId);
+      }
+      closeAllContextMenus();
+    }
+
+    function contextMenuDeleteConnection() {
+      if (contextMenuConn) {
+        connections = connections.filter(c => !(c.from === contextMenuConn.from && c.fromPort === contextMenuConn.fromPort && c.to === contextMenuConn.to && c.toPort === contextMenuConn.toPort));
+        renderConnections();
+      }
+      closeAllContextMenus();
+    }
+
+    // Export Interactive HTML
+    function exportHTML() {
+      const htmlContent = document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'trofbur-flow-interactive.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Export Clean 1024x1024 SVG
+    function exportSVG() {
+      let minX = 0, minY = 0, maxX = 1024, maxY = 1024;
+      if (nodes.length > 0) {
+        minX = Math.min(...nodes.map(n => n.x)) - 50;
+        minY = Math.min(...nodes.map(n => n.y)) - 50;
+        maxX = Math.max(...nodes.map(n => n.x + 240)) + 50;
+        maxY = Math.max(...nodes.map(n => n.y + 110)) + 50;
+      }
+      const width = Math.max(1024, maxX - minX);
+      const height = Math.max(1024, maxY - minY);
+
+      let svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${minX} ${minY} ${width} ${height}" width="1024" height="1024" style="background:#f8fafc;">`;
+
+      svgString += `
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#cbd5e1" />
+          </pattern>
+        </defs>
+        <rect x="${minX}" y="${minY}" width="100000" height="100000" fill="url(#grid)" />
+      `;
+
+      connections.forEach(conn => {
+        const fromNode = nodes.find(n => n.id === conn.from);
+        const toNode = nodes.find(n => n.id === conn.to);
+        if (fromNode && toNode) {
+          const outIdx = conn.fromPort !== undefined ? conn.fromPort : 0;
+          const inIdx = conn.toPort !== undefined ? conn.toPort : 0;
+          const outPct = ((outIdx + 1) / (fromNode.outputs + 1)) * 100;
+          const inPct = ((inIdx + 1) / (toNode.inputs + 1)) * 100;
+
+          const x1 = fromNode.x + 240 + 1 + SVG_OFFSET;
+          const y1 = fromNode.y + (110 * outPct / 100) + SVG_OFFSET;
+          const x2 = toNode.x - 1 + SVG_OFFSET;
+          const y2 = toNode.y + (110 * inPct / 100) + SVG_OFFSET;
+          const dx = Math.abs(x2 - x1) * 0.5;
+          svgString += `<path d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}" fill="none" stroke="#0364ff" stroke-width="3" stroke-linecap="round" />`;
+        }
+      });
+
+      nodes.forEach(node => {
+        svgString += `
+          <g transform="translate(${node.x + SVG_OFFSET}, ${node.y + SVG_OFFSET})">
+            <rect width="240" height="110" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="drop-shadow(0 4px 6px rgb(0 0 0 / 0.1))" />
+            <text x="20" y="32" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#09090b">${node.name || 'Blank Node'}</text>
+            <text x="20" y="60" font-family="Inter, sans-serif" font-size="12" fill="#52525b">${node.desc || 'No description'}</text>
+          </g>
+        `;
+      });
+
+      svgString += `</svg>`;
+
+      const blob = new Blob([svgString], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'trofbur-flow-1024x1024.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+
+
+</body></html>

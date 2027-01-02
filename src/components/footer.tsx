@@ -11,15 +11,14 @@ interface FooterProps {
 
 export default function Footer({ messages, lang }: FooterProps) {
   const homeMsg = messages.home;
-  const isBn = lang === "bn";
 
   return (
     <footer className="w-full border-t border-black/10 bg-white text-black py-10 sm:py-12">
       <div className="mx-auto w-full px-4 sm:px-8 md:px-12 lg:px-16">
-        {/* Top Row: Brand & Collections */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 pb-8 border-b border-black/5 items-start">
+        {/* Top Row: Brand & Legal */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12 pb-8 border-b border-black/5 items-start">
           {/* Brand Logo & Short Desc */}
-          <div className="space-y-2 lg:col-span-1">
+          <div className="space-y-2">
             <Link
               aria-label="Trofbur"
               href={`/${lang}/home`}
@@ -35,19 +34,6 @@ export default function Footer({ messages, lang }: FooterProps) {
             </Link>
             <p className="text-base text-zinc-600 max-w-sm leading-relaxed">
               {homeMsg.footerDesc}
-            </p>
-          </div>
-
-          {/* Products */}
-          <div className="space-y-1">
-            <Link
-              href={`/${lang}/products`}
-              className="inline-block text-base font-bold text-zinc-950 hover:text-[#0364ff] transition-colors"
-            >
-              {isBn ? "প্রডাক্টসমূহ" : "Products"}
-            </Link>
-            <p className="text-sm text-zinc-500 font-medium">
-              {homeMsg.noAppsFooter}
             </p>
           </div>
 
