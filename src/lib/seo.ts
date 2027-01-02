@@ -1,9 +1,15 @@
 import { headers } from "next/headers";
 
 export async function pageAlternates(lang: string, path: string) {
-  const headersList = await headers();
-  const host = headersList.get("host") || "trofbur.pntr.dev";
-  const protocol = headersList.get("x-forwarded-proto") || "https";
+  let host = "trofbur.pntr.dev";
+  let protocol = "https";
+  try {
+    const headersList = await headers();
+    host = headersList.get("host") || "trofbur.pntr.dev";
+    protocol = headersList.get("x-forwarded-proto") || "https";
+  } catch {
+    // Fallback during build / static prerendering
+  }
   const siteUrl = `${protocol}://${host}`;
 
   return {
