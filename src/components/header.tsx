@@ -14,7 +14,9 @@ interface HeaderProps {
 
 export default function Header({ messages, lang }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const productsDropdownRef = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
   const isBn = lang === "bn";
 
@@ -23,19 +25,32 @@ export default function Header({ messages, lang }: HeaderProps) {
       if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node)) {
         setIsMobileMenuOpen(false);
       }
+      if (productsDropdownRef.current && !productsDropdownRef.current.contains(event.target as Node)) {
+        setIsProductsDropdownOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const links = [
+  const linksBeforeProducts = [
     { href: `/${lang}/home`, label: messages.navigation.home },
-    { href: `/${lang}/products`, label: isBn ? "প্রডাক্টসমূহ" : "Products" },
+  ];
+
+  const productSubItems = [
+    { href: `/${lang}/products#apps`, label: isBn ? "অ্যাপস (Apps)" : "Apps" },
+    { href: `/${lang}/products#tools`, label: isBn ? "টুলস (Tools)" : "Tools" },
+    { href: `/${lang}/products#projects`, label: isBn ? "প্রজেক্টস (Projects)" : "Projects" },
+  ];
+
+  const linksAfterProducts = [
     { href: `/${lang}/approach`, label: messages.navigation.approach },
     { href: `/${lang}/technology`, label: messages.navigation.technology },
     { href: `/${lang}/about`, label: messages.navigation.about },
     { href: `/${lang}/contact`, label: messages.navigation.contact },
   ];
+
+  const isProductsActive = pathname.startsWith(`/${lang}/products`);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/60 bg-white/30 shadow-xs backdrop-blur-[8px] rounded-b-2xl">
@@ -59,7 +74,80 @@ export default function Header({ messages, lang }: HeaderProps) {
         {/* Desktop Nav Links */}
         <nav aria-label={messages.navigation.home} className="hidden lg:block">
           <ul className="flex items-center gap-1.5 rounded-full border border-black/10 bg-zinc-50/80 p-1 backdrop-blur-sm">
-            {links.map((link) => {
+            {/* Home */}
+            {linksBeforeProducts.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <li key={link.href}>
+                  <Link
+                    className={`inline-flex items-center rounded-full px-4 py-1.5 text-xs font-semibold sm:text-sm transition-all duration-200 ${
+                      isActive
+                        ? "bg-[#0364ff] text-white shadow-xs"
+                        : "text-zinc-600 hover:bg-black/5 hover:text-black"
+                    }`}
+                    href={link.href}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+
+            {/* Products Dropdown */}
+            <li
+              key="products-dropdown"
+              className="relative"
+              ref={productsDropdownRef}
+              onMouseEnter={() => setIsProductsDropdownOpen(true)}
+              onMouseLeave={() => setIsProductsDropdownOpen(false)}
+            >
+              <Link
+                href={`/${lang}/products`}
+                onClick={() => setIsProductsDropdownOpen(false)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold sm:text-sm transition-all duration-200 cursor-pointer ${
+                  isProductsActive
+                    ? "bg-[#0364ff] text-white shadow-xs"
+                    : "text-zinc-600 hover:bg-black/5 hover:text-black"
+                }`}
+              >
+                <span>{isBn ? "প্রডাক্টসমূহ" : "Products"}</span>
+                <svg
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    isProductsDropdownOpen ? "rotate-180" : ""
+                  }`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                </svg>
+              </Link>
+
+              {/* Dropdown Menu */}
+              <div
+                className={`absolute left-0 mt-2 w-48 rounded-2xl bg-white border border-black/15 p-1.5 shadow-xl z-50 transition-all duration-200 origin-top-left ${
+                  isProductsDropdownOpen
+                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible"
+                    : "opacity-0 scale-95 -translate-y-2 pointer-events-none invisible"
+                }`}
+              >
+                <div className="space-y-0.5">
+                  {productSubItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setIsProductsDropdownOpen(false)}
+                      className="flex w-full items-center rounded-xl px-3.5 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-[#0364ff]/10 hover:text-[#0364ff] transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </li>
+
+            {/* Remaining Links */}
+            {linksAfterProducts.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <li key={link.href}>
@@ -104,7 +192,7 @@ export default function Header({ messages, lang }: HeaderProps) {
             {/* Mobile Navigation Dropdown Menu */}
             <div
               aria-hidden={!isMobileMenuOpen}
-              className={`absolute right-0 mt-3 w-48 rounded-2xl bg-white border border-black/15 p-2 shadow-xl z-50 transition-all duration-200 ease-out origin-top-right ${
+              className={`absolute right-0 mt-3 w-56 rounded-2xl bg-white border border-black/15 p-2 shadow-xl z-50 transition-all duration-200 ease-out origin-top-right ${
                 isMobileMenuOpen
                   ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible"
                   : "opacity-0 scale-95 -translate-y-2 pointer-events-none invisible"
@@ -116,7 +204,54 @@ export default function Header({ messages, lang }: HeaderProps) {
               />
 
               <ul className="relative z-10 space-y-1">
-                {links.map((link) => {
+                {/* Home */}
+                <li>
+                  <Link
+                    tabIndex={isMobileMenuOpen ? 0 : -1}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`flex w-full items-center rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
+                      pathname === `/${lang}/home`
+                        ? "bg-[#0364ff] text-white font-semibold"
+                        : "text-zinc-700 hover:bg-zinc-100 hover:text-black"
+                    }`}
+                    href={`/${lang}/home`}
+                  >
+                    {messages.navigation.home}
+                  </Link>
+                </li>
+
+                {/* Products Section in Mobile Menu */}
+                <li>
+                  <Link
+                    tabIndex={isMobileMenuOpen ? 0 : -1}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
+                      isProductsActive
+                        ? "bg-[#0364ff]/10 text-[#0364ff]"
+                        : "text-zinc-950 hover:bg-zinc-100"
+                    }`}
+                    href={`/${lang}/products`}
+                  >
+                    <span>{isBn ? "প্রডাক্টসমূহ" : "Products"}</span>
+                  </Link>
+                  <ul className="ml-3 mt-1 space-y-1 border-l-2 border-[#0364ff]/20 pl-2">
+                    {productSubItems.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          tabIndex={isMobileMenuOpen ? 0 : -1}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="flex w-full items-center rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-zinc-600 hover:bg-zinc-100 hover:text-[#0364ff] transition-colors"
+                          href={item.href}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+
+                {/* Other Nav Links */}
+                {linksAfterProducts.map((link) => {
                   const isActive = pathname === link.href;
                   return (
                     <li key={link.href}>
