@@ -8,7 +8,9 @@ const baseUrls = [
 
 const paths = [
   "home",
-  "products",
+  "apps",
+  "tools",
+  "projects",
   "approach",
   "technology",
   "about",

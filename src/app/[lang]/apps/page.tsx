@@ -1,6 +1,6 @@
 import { pageAlternates } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import Products from "@/features/products/products";
+import Apps from "@/features/products/apps";
 import {
   getLocaleMessages,
   isLocale,
@@ -29,13 +29,13 @@ export async function generateMetadata({
   const isBn = lang === "bn";
   return {
     ...messages.metadata,
-    alternates: pageAlternates(lang, "products"),
-    title: `${isBn ? "প্রডাক্টসমূহ" : "Products"} — Trofbur`,
+    alternates: pageAlternates(lang, "apps"),
+    title: `${isBn ? "অ্যাপস" : "Apps"} — Trofbur`,
     description: messages.home.ourAppsSub,
   };
 }
 
-export default async function ProductsPage({
+export default async function AppsPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
@@ -43,5 +43,5 @@ export default async function ProductsPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const messages = getLocaleMessages(lang as Locale);
-  return <Products messages={messages} lang={lang} />;
+  return <Apps messages={messages} lang={lang} />;
 }

@@ -38,9 +38,9 @@ export default function Header({ messages, lang }: HeaderProps) {
   ];
 
   const productSubItems = [
-    { href: `/${lang}/products#apps`, label: isBn ? "অ্যাপস (Apps)" : "Apps" },
-    { href: `/${lang}/products#tools`, label: isBn ? "টুলস (Tools)" : "Tools" },
-    { href: `/${lang}/products#projects`, label: isBn ? "প্রজেক্টস (Projects)" : "Projects" },
+    { href: `/${lang}/apps`, label: isBn ? "অ্যাপস (Apps)" : "Apps" },
+    { href: `/${lang}/tools`, label: isBn ? "টুলস (Tools)" : "Tools" },
+    { href: `/${lang}/projects`, label: isBn ? "প্রজেক্টস (Projects)" : "Projects" },
   ];
 
   const linksAfterProducts = [
@@ -50,7 +50,10 @@ export default function Header({ messages, lang }: HeaderProps) {
     { href: `/${lang}/contact`, label: messages.navigation.contact },
   ];
 
-  const isProductsActive = pathname.startsWith(`/${lang}/products`);
+  const isProductsActive =
+    pathname.startsWith(`/${lang}/apps`) ||
+    pathname.startsWith(`/${lang}/tools`) ||
+    pathname.startsWith(`/${lang}/projects`);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/60 bg-white/30 shadow-xs backdrop-blur-[8px] rounded-b-2xl">
@@ -93,7 +96,7 @@ export default function Header({ messages, lang }: HeaderProps) {
               );
             })}
 
-            {/* Products Dropdown */}
+            {/* Products Dropdown Trigger */}
             <li
               key="products-dropdown"
               className="relative"
@@ -101,9 +104,9 @@ export default function Header({ messages, lang }: HeaderProps) {
               onMouseEnter={() => setIsProductsDropdownOpen(true)}
               onMouseLeave={() => setIsProductsDropdownOpen(false)}
             >
-              <Link
-                href={`/${lang}/products`}
-                onClick={() => setIsProductsDropdownOpen(false)}
+              <button
+                type="button"
+                onClick={() => setIsProductsDropdownOpen(!isProductsDropdownOpen)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold sm:text-sm transition-all duration-200 cursor-pointer ${
                   isProductsActive
                     ? "bg-[#0364ff] text-white shadow-xs"
@@ -121,7 +124,7 @@ export default function Header({ messages, lang }: HeaderProps) {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                 </svg>
-              </Link>
+              </button>
 
               {/* Dropdown Menu */}
               <div
@@ -220,20 +223,17 @@ export default function Header({ messages, lang }: HeaderProps) {
                   </Link>
                 </li>
 
-                {/* Products Section in Mobile Menu */}
+                {/* Products Group in Mobile Menu */}
                 <li>
-                  <Link
-                    tabIndex={isMobileMenuOpen ? 0 : -1}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
+                  <div
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold ${
                       isProductsActive
                         ? "bg-[#0364ff]/10 text-[#0364ff]"
-                        : "text-zinc-950 hover:bg-zinc-100"
+                        : "text-zinc-950"
                     }`}
-                    href={`/${lang}/products`}
                   >
                     <span>{isBn ? "প্রডাক্টসমূহ" : "Products"}</span>
-                  </Link>
+                  </div>
                   <ul className="ml-3 mt-1 space-y-1 border-l-2 border-[#0364ff]/20 pl-2">
                     {productSubItems.map((item) => (
                       <li key={item.href}>
