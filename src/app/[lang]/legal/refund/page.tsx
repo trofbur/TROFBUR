@@ -28,7 +28,7 @@ export async function generateMetadata({
   const messages = getLocaleMessages(lang as Locale);
   return {
     ...messages.metadata,
-    alternates: await pageAlternates(lang, "legal/refund"),
+    alternates: pageAlternates(lang, "legal/refund"),
     title: `${messages.home.refundPolicy} — Trofbur`,
   };
 }

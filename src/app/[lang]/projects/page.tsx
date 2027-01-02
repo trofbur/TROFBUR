@@ -28,7 +28,7 @@ export async function generateMetadata({
   const messages = getLocaleMessages(lang as Locale);
   return {
     ...messages.metadata,
-    alternates: await pageAlternates(lang, "projects"),
+    alternates: pageAlternates(lang, "projects"),
     title: `${messages.home.projectsSectionTitle} — Trofbur`,
     description: messages.home.projectsSectionSub,
   };
