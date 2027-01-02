@@ -1,6 +1,6 @@
 import { pageAlternates } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import Technology from "@/features/technology/technology";
+import Technology from "@/features/technology";
 import {
   getLocaleMessages,
   isLocale,
