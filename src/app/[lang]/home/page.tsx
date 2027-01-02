@@ -24,7 +24,7 @@ export async function generateMetadata({
 
   return {
     ...getLocaleMessages(lang).metadata,
-    alternates: pageAlternates(lang, "home"),
+    alternates: await pageAlternates(lang, "home"),
   };
 }
 
