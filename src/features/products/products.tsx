@@ -24,8 +24,8 @@ export default function Products({ messages, lang }: ProductsProps) {
           </h1>
           <p className="mt-3 text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
             {isBn
-              ? "আমাদের তৈরি করা এবং আসন্ন সমস্ত অ্যাপস, ইউটিলিটি টুলস এবং সফটওয়্যার প্রজেক্টসমূহ এক নজরে দেখুন।"
-              : "Discover our suite of software applications, utility tools, and upcoming software projects."}
+              ? "আমাদের তৈরি করা এবং আসন্ন সমস্ত অ্যাপস, ইউটিলিটি টুলস এবং প্রজেক্টসমূহ এক নজরে দেখুন।"
+              : "Discover our suite of applications, utility tools, and upcoming projects."}
           </p>
         </div>
 
