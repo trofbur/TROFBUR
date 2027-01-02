@@ -1,6 +1,6 @@
 import { pageAlternates } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import Approach from "@/features/approach/approach";
+import Approach from "@/features/approach";
 import {
   getLocaleMessages,
   isLocale,

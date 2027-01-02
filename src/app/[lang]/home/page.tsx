@@ -1,6 +1,6 @@
 import { pageAlternates } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import Home from "@/features/home/home";
+import Home from "@/features/home";
 import {
   getLocaleMessages,
   isLocale,

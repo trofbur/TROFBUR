@@ -1,6 +1,6 @@
 import { pageAlternates } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import Contact from "@/features/contact/contact";
+import Contact from "@/features/contact";
 import {
   getLocaleMessages,
   isLocale,
