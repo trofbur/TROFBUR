@@ -19,7 +19,7 @@ export default function Products({ messages, lang }: ProductsProps) {
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-8 py-16 space-y-16">
         {/* Page Header */}
         <div className="text-center">
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl text-zinc-950">
             {isBn ? "প্রডাক্টসমূহ" : "Products"}
           </h1>
           <p className="mt-3 text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
