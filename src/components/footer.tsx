@@ -11,13 +11,13 @@ interface FooterProps {
 
 export default function Footer({ messages, lang }: FooterProps) {
   const homeMsg = messages.home;
-  const nav = messages.navigation;
+  const isBn = lang === "bn";
 
   return (
     <footer className="w-full border-t border-black/10 bg-white text-black py-10 sm:py-12">
       <div className="mx-auto w-full px-4 sm:px-8 md:px-12 lg:px-16">
         {/* Top Row: Brand & Collections */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 pb-8 border-b border-black/5 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 pb-8 border-b border-black/5 items-start">
           {/* Brand Logo & Short Desc */}
           <div className="space-y-2 lg:col-span-1">
             <Link
@@ -38,29 +38,16 @@ export default function Footer({ messages, lang }: FooterProps) {
             </p>
           </div>
 
-          {/* Apps */}
+          {/* Products */}
           <div className="space-y-1">
             <Link
-              href={`/${lang}/apps`}
+              href={`/${lang}/products`}
               className="inline-block text-base font-bold text-zinc-950 hover:text-[#0364ff] transition-colors"
             >
-              {nav.apps}
+              {isBn ? "প্রডাক্টসমূহ" : "Products"}
             </Link>
             <p className="text-sm text-zinc-500 font-medium">
               {homeMsg.noAppsFooter}
-            </p>
-          </div>
-
-          {/* Projects */}
-          <div className="space-y-1">
-            <Link
-              href={`/${lang}/projects`}
-              className="inline-block text-base font-bold text-zinc-950 hover:text-[#0364ff] transition-colors"
-            >
-              {nav.projects}
-            </Link>
-            <p className="text-sm text-zinc-500 font-medium">
-              {homeMsg.noProjectsFooter}
             </p>
           </div>
 

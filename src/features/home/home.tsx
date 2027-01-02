@@ -64,7 +64,7 @@ export default function Home({ messages, lang }: HomeProps) {
                     {/* Action Buttons */}
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <Link
-                        href={`/${lang}/apps`}
+                        href={`/${lang}/products`}
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0364ff] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#0057e7] active:scale-95 cursor-pointer group shadow-sm"
                       >
                         <span>{messages.home.exploreApps}</span>
@@ -172,10 +172,10 @@ export default function Home({ messages, lang }: HomeProps) {
                 <p className="mt-2 text-sm text-zinc-600">{messages.home.ourAppsSub}</p>
               </div>
               <Link
-                href={`/${lang}/apps`}
+                href={`/${lang}/products`}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0364ff] hover:underline group cursor-pointer"
               >
-                <span>{messages.navigation.apps}</span>
+                <span>{lang === "bn" ? "প্রডাক্টসমূহ দেখুন" : "Explore Products"}</span>
                 <Image
                   src="/ui/chevron.svg"
                   alt="Arrow"
@@ -217,10 +217,10 @@ export default function Home({ messages, lang }: HomeProps) {
                 <p className="mt-2 text-sm text-zinc-600">{messages.home.projectsSectionSub}</p>
               </div>
               <Link
-                href={`/${lang}/projects`}
+                href={`/${lang}/products`}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0364ff] hover:underline group cursor-pointer"
               >
-                <span>{messages.navigation.projects}</span>
+                <span>{lang === "bn" ? "প্রডাক্টসমূহ দেখুন" : "Explore Products"}</span>
                 <Image
                   src="/ui/chevron.svg"
                   alt="Arrow"

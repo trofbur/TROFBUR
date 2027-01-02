@@ -16,6 +16,7 @@ export default function Header({ messages, lang }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const isBn = lang === "bn";
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -29,8 +30,7 @@ export default function Header({ messages, lang }: HeaderProps) {
 
   const links = [
     { href: `/${lang}/home`, label: messages.navigation.home },
-    { href: `/${lang}/apps`, label: messages.navigation.apps },
-    { href: `/${lang}/projects`, label: messages.navigation.projects },
+    { href: `/${lang}/products`, label: isBn ? "প্রডাক্টসমূহ" : "Products" },
     { href: `/${lang}/approach`, label: messages.navigation.approach },
     { href: `/${lang}/technology`, label: messages.navigation.technology },
     { href: `/${lang}/about`, label: messages.navigation.about },
